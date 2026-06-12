@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #020617; /* slate-950 */
+  --bg-secondary: #050b18; /* slate-925 */
+  --bg-card: rgba(15, 23, 42, 0.45); /* glass dark */
+  --bg-card-hover: rgba(15, 23, 42, 0.6);
+  --text-primary: #f8fafc; /* slate-50 */
+  --text-secondary: #94a3b8; /* slate-400 */
+  --text-muted: #cbd5e1; /* slate-300 */
+  --border-color: rgba(255, 255, 255, 0.05);
+  --border-solid: #0f172a; /* slate-900 */
+  --border-solid-light: #1e293b; /* slate-800 */
+}
+
+:root.light {
+  --bg-primary: #f8fafc; /* slate-50 */
+  --bg-secondary: #f1f5f9; /* slate-100 */
+  --bg-card: rgba(255, 255, 255, 0.7); /* glass light */
+  --bg-card-hover: rgba(255, 255, 255, 0.85);
+  --text-primary: #0f172a; /* slate-900 */
+  --text-secondary: #475569; /* slate-600 */
+  --text-muted: #334155; /* slate-700 */
+  --border-color: rgba(15, 23, 42, 0.06);
+  --border-solid: #e2e8f0; /* slate-300 */
+  --border-solid-light: #cbd5e1; /* slate-300 */
+}
+
+@theme {
+  --font-sans: "Outfit", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  
+  --color-slate-950: var(--bg-primary);
+  --color-slate-925: var(--bg-secondary);
+  --color-slate-900: var(--border-solid);
+  --color-slate-800: var(--border-solid-light);
+  --color-slate-400: var(--text-secondary);
+  --color-slate-300: var(--text-muted);
+  --color-slate-100: var(--text-primary);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-solid-light);
+  border-radius: 5px;
+  border: 2px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-secondary);
+}
+
+/* Base resets and animations */
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+selection {
+  background-color: rgba(99, 102, 241, 0.3);
+  color: #ffffff;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-hover:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-color);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.15);
+}
+
+/* Make headings and text-white adaptive in light theme */
+.light h1, .light h2, .light h3, .light h4, .light h5, .light h6,
+.light .text-white {
+  color: var(--text-primary) !important;
+}
+
+/* Except when inside buttons or badges or gradient text where we want to preserve white/colored text */
+.light button .text-white, .light button.text-white,
+.light a .text-white, .light a.text-white,
+.light a.bg-indigo-600, .light button.bg-indigo-600,
+.light .bg-indigo-600, .light .bg-rose-500, .light .bg-rose-600,
+.light .bg-emerald-500, .light .bg-gradient-to-br, .light .bg-gradient-to-r,
+.light .bg-gradient-to-r span, .light .text-indigo-500, .light .text-indigo-400 {
+  color: inherit !important;
+}
+
+/* Specific button text fixes in light mode */
+.light .bg-indigo-600, .light .bg-gradient-to-r {
+  color: #ffffff !important;
+}
+
+.light .bg-indigo-600 *, .light .bg-gradient-to-r * {
+  color: #ffffff !important;
+}
+
+.light .text-transparent {
+  color: transparent !important;
+}
